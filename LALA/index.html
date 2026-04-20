@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<title>Lobola Luncheon | Lyndon & Precious</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: #f3ede8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  position: relative;
+}
+
+/* === SOPHISTICATED AFRICAN PRINT BACKGROUND === */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(45deg, rgba(180, 140, 110, 0.08) 0px, rgba(180, 140, 110, 0.08) 2px, transparent 2px, transparent 10px),
+    repeating-linear-gradient(135deg, rgba(140, 100, 75, 0.06) 0px, rgba(140, 100, 75, 0.06) 3px, transparent 3px, transparent 14px),
+    radial-gradient(circle at 15% 40%, rgba(200, 160, 120, 0.08) 2%, transparent 3%),
+    radial-gradient(circle at 85% 70%, rgba(170, 130, 95, 0.07) 1.8%, transparent 2.5%);
+  background-size: 65px 65px, 45px 45px, 35px 35px, 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Elegant african geometric dash overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.08"><path fill="none" stroke="%23a5724a" stroke-width="1.2" d="M25 35 L175 35 M25 42 L175 42 M25 165 L175 165 M25 172 L175 172 M38 25 L38 175 M45 25 L45 175 M162 25 L162 175 M155 25 L155 175" stroke-dasharray="5 7"/><polygon points="100,25 112,48 135,52 118,70 124,95 100,82 76,95 82,70 65,52 88,48" fill="none" stroke="%238a5a3a" stroke-width="1"/><circle cx="55" cy="135" r="9" fill="none" stroke="%239a6a44" stroke-width="1.3"/><circle cx="145" cy="75" r="11" fill="none" stroke="%23b07a4c" stroke-width="1"/></svg>');
+  background-repeat: repeat;
+  background-size: 95px 95px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* MAIN INVITATION CARD */
+.invite {
+  width: 100%;
+  max-width: 500px;
+  background: #fffef9;
+  padding: 32px 28px;
+  border-radius: 56px 32px 56px 32px;
+  box-shadow: 0 30px 50px -25px rgba(0,0,0,0.35), 0 0 0 1px rgba(220, 190, 155, 0.5), 0 0 0 5px #fffcf5, 0 0 0 7px #d4b48c;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.35s ease, box-shadow 0.3s;
+}
+
+.invite:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 35px 55px -25px rgba(0,0,0,0.4);
+}
+
+/* ========== FADE-IN ANIMATIONS FOR ALL SECTIONS ========== */
+.fade-item {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+/* Staggered delays for each element */
+.fade-item-1 { animation-delay: 0.1s; }
+.fade-item-2 { animation-delay: 0.2s; }
+.fade-item-3 { animation-delay: 0.3s; }
+.fade-item-4 { animation-delay: 0.4s; }
+.fade-item-5 { animation-delay: 0.5s; }
+.fade-item-6 { animation-delay: 0.6s; }
+.fade-item-7 { animation-delay: 0.7s; }
+.fade-item-8 { animation-delay: 0.8s; }
+.fade-item-9 { animation-delay: 0.9s; }
+.fade-item-10 { animation-delay: 1.0s; }
+.fade-item-11 { animation-delay: 1.1s; }
+.fade-item-12 { animation-delay: 1.2s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Heart icons */
+.corner-heart {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  opacity: 0.75;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  transition: transform 0.3s ease, opacity 0.3s;
+}
+
+.corner-heart:hover {
+  transform: scale(1.15);
+  opacity: 1;
+}
+
+.heart-tl { top: 16px; left: 20px; }
+.heart-tr { top: 16px; right: 20px; }
+.heart-bl { bottom: 16px; left: 20px; }
+.heart-br { bottom: 16px; right: 20px; }
+
+/* Typography */
+.names {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #b2825a, #d9a77a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 5px;
+}
+
+.lobola-luncheon {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #7f6148;
+  background: #fef1e4;
+  display: inline-block;
+  width: auto;
+  margin: 8px auto 12px;
+  padding: 8px 24px;
+  border-radius: 60px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-style: italic;
+  border: 1px solid #eedbc8;
+}
+
+.date-detail {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #5c3b28;
+  background: #f9ede1;
+  display: inline-block;
+  width: auto;
+  margin: 8px auto 5px;
+  padding: 6px 22px;
+  border-radius: 40px;
+}
+
+/* Section styles */
+.section {
+  margin-bottom: 18px;
+  background: rgba(252, 246, 238, 0.7);
+  padding: 12px 18px;
+  border-radius: 32px;
+  transition: all 0.3s ease;
+  border-left: 4px solid #dbb78c;
+}
+
+.section:hover {
+  background: rgba(252, 246, 238, 0.95);
+  transform: translateX(4px);
+}
+
+.section h3 {
+  color: #8b6244;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  border-bottom: 1px dashed #e9cfb5;
+  padding-bottom: 4px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.section p {
+  font-size: 0.92rem;
+  margin: 6px 0;
+  color: #3a2a1f;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Bible verse box */
+.verse-box {
+  margin: 22px 0 18px;
+  background: linear-gradient(105deg, #f7ede3, #fff6ed);
+  border-radius: 48px 20px 48px 20px;
+  padding: 14px 18px;
+  text-align: center;
+  border: 1px solid #ebd5be;
+  transition: all 0.3s ease;
+}
+
+.verse-box:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+}
+
+.verse-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #7a563c;
+}
+
+.verse-ref {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #b2885f;
+  margin-top: 5px;
+}
+
+/* Countdown */
+.countdown {
+  text-align: center;
+  margin: 20px 0 18px;
+  background: linear-gradient(115deg, #f2e3d6, #faeedf);
+  padding: 16px 12px;
+  border-radius: 48px;
+  transition: all 0.3s ease;
+}
+
+.countdown:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.countdown h3 {
+  color: #89684c;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#timer {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: 'Poppins', monospace;
+  letter-spacing: 2px;
+  background: #ffffffcc;
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 50px;
+  color: #5d3a24;
+  margin-top: 10px;
+  backdrop-filter: blur(4px);
+}
+
+/* Dress Code - Enhanced with Hover Effects */
+.dress-code {
+  margin-top: 22px;
+  background: #fef7f0;
+  border-radius: 42px;
+  padding: 16px 12px 20px;
+  border: 1px solid #f0e0cf;
+}
+
+.dress-code h3 {
+  text-align: center;
+  color: #ad8262;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dress-note {
+  text-align: center;
+  font-size: 0.95rem;
+  background: #f2e2d3;
+  display: inline-block;
+  width: auto;
+  margin: 0 auto 16px;
+  padding: 6px 26px;
+  border-radius: 40px;
+  color: #6d4933;
+  font-weight: 600;
+}
+
+/* Gallery with enhanced hover effects */
+.scroll-gallery {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding: 12px 8px 20px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.scroll-gallery::-webkit-scrollbar {
+  height: 5px;
+}
+
+.scroll-gallery::-webkit-scrollbar-track {
+  background: #eedbc8;
+  border-radius: 10px;
+}
+
+.scroll-gallery::-webkit-scrollbar-thumb {
+  background: #c99f78;
+  border-radius: 10px;
+}
+
+.gallery-item {
+  flex-shrink: 0;
+  width: 130px;
+  scroll-snap-align: start;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px);
+}
+
+.gallery-item img {
+  width: 130px;
+  height: 170px;
+  border-radius: 28px;
+  object-fit: cover;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  border: 2px solid #ffe1c4;
+  background: #f3ddd0;
+  transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  cursor: pointer;
+}
+
+/* ENHANCED HOVER EFFECT FOR DRESS CODE IMAGES */
+.gallery-item img:hover {
+  transform: scale(1.05) translateY(-4px);
+  box-shadow: 0 18px 28px rgba(0,0,0,0.2);
+  border-color: #d4a373;
+  filter: brightness(1.02) contrast(1.02);
+}
+
+/* Optional: subtle overlay effect on image hover */
+.gallery-item {
+  position: relative;
+}
+
+.image-caption {
+  font-size: 0.7rem;
+  margin-top: 8px;
+  color: #b2825a;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.gallery-item:hover .image-caption {
+  color: #8b5a3a;
+  font-weight: 600;
+}
+
+/* Music button */
+.music-control {
+  text-align: center;
+  margin-top: 28px;
+  margin-bottom: 8px;
+}
+
+.music-btn {
+  background: #b88863;
+  color: #fffdf9;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.8px;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-btn:hover {
+  background: #9e6e4b;
+  transform: scale(0.97);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.music-btn:active {
+  transform: scale(0.95);
+}
+
+/* pattern divider */
+.pattern-divider {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #dbb487, #dbb487 8px, #f3dfcb 8px, #f3dfcb 18px);
+  width: 70%;
+  margin: 12px auto;
+  border-radius: 4px;
+}
+
+/* Responsive improvements */
+@media (max-width: 550px) {
+  .invite {
+    padding: 22px 18px;
+    max-width: 100%;
+  }
+  .names {
+    font-size: 1.6rem;
+  }
+  .lobola-luncheon {
+    font-size: 0.95rem;
+    padding: 6px 16px;
+  }
+  .date-detail {
+    font-size: 0.85rem;
+    padding: 5px 14px;
+  }
+  .section h3 {
+    font-size: 1.05rem;
+  }
+  .section p {
+    font-size: 0.85rem;
+  }
+  #timer {
+    font-size: 1.2rem;
+    padding: 6px 12px;
+  }
+  .gallery-item, .gallery-item img {
+    width: 115px;
+    height: 150px;
+  }
+  .corner-heart {
+    width: 22px;
+    height: 22px;
+  }
+  .heart-tl { top: 12px; left: 12px; }
+  .heart-tr { top: 12px; right: 12px; }
+  .heart-bl { bottom: 12px; left: 12px; }
+  .heart-br { bottom: 12px; right: 12px; }
+  .verse-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .gallery-item, .gallery-item img {
+    width: 100px;
+    height: 135px;
+  }
+  .section {
+    padding: 10px 14px;
+  }
+  .invite {
+    padding: 18px 14px;
+  }
+  .lobola-luncheon {
+    font-size: 0.85rem;
+  }
+}
+
+/* Touch device optimization */
+@media (hover: none) {
+  .gallery-item img:hover {
+    transform: none;
+  }
+  .section:hover {
+    transform: none;
+  }
+}
+
+/* Loading state - ensure images look good while loading */
+.scroll-gallery img {
+  background: linear-gradient(135deg, #f5e6d8, #eddccb);
+}
+
+/* Additional small improvements */
+.attribution {
+  text-align: center;
+  font-size: 0.65rem;
+  margin-top: 12px;
+  color: #c6a07e;
+}
+
+/* Smooth page load */
+body {
+  animation: bodyFade 0.5s ease;
+}
+
+@keyframes bodyFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="invite">
+  
+  <!-- SVG Heart Icons on corners -->
+  <svg class="corner-heart heart-tl" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.54L12 21.35Z" fill="#e2b68b" stroke="#c58d62" stroke-width="1.2"/>
+  </svg>
+  <svg class="corner-heart heart-tr" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.54L12 21.35Z" fill="#f0c8a3" stroke="#cf9e73" stroke-width="1.1"/>
+  </svg>
+  <svg class="corner-heart heart-bl" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.54L12 21.35Z" fill="#eccbad" stroke="#bf8d64" stroke-width="1.2"/>
+  </svg>
+  <svg class="corner-heart heart-br" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.54L12 21.35Z" fill="#ddb186" stroke="#b47c52" stroke-width="1.1"/>
+  </svg>
+
+  <div class="pattern-divider fade-item fade-item-1"></div>
+  
+  <h2 class="names fade-item fade-item-2">Lyndon ✧ Precious</h2>
+  
+  <div style="text-align: center;" class="fade-item fade-item-3">
+    <div class="lobola-luncheon">You are invited to our Lobola Luncheon</div>
+  </div>
+  
+  <div style="text-align: center;" class="fade-item fade-item-4">
+    <div class="date-detail">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline; margin-right: 4px; vertical-align: middle;">
+        <path d="M19 4H18V2H16V4H8V2H6V4H5C3.89 4 3.01 4.9 3.01 6L3 20C3 21.1 3.89 22 5 22H19C20.1 22 21 21.1 21 20V6C21 4.9 20.1 4 19 4ZM19 20H5V10H19V20ZM19 8H5V6H19V8Z" fill="#b47c52"/>
+      </svg>
+      Sunday, May 10, 2026 · 2:00 PM
+    </div>
+  </div>
+
+  <!-- Event details -->
+  <div class="section fade-item fade-item-5">
+    <p>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="#a5724a"/>
+      </svg>
+      <strong>Reception:</strong> Waterlily Gardens
+    </p>
+    <p>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2ZM12 6c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2Zm0 13c-1.8 0-3.4-.9-4.3-2.3.7-1.3 2.1-2.2 4.3-2.2s3.6.9 4.3 2.3c-.9 1.4-2.5 2.3-4.3 2.3Z" fill="#a5724a"/>
+      </svg>
+      <strong>Opening Prayer:</strong> Moyo Family
+    </p>
+  </div>
+
+  <div class="section fade-item fade-item-6">
+    <h3>Introductions</h3>
+    <p>🤝 Moyo Family &nbsp;|&nbsp; Ngara Family</p>
+  </div>
+
+  <div class="section fade-item fade-item-7">
+    <h3>Lunch & Speeches</h3>
+    <p>🍽️ Family acknowledgements, traditional blessings & heartfelt speeches</p>
+  </div>
+
+  <div class="section fade-item fade-item-8">
+    <h3>Closing</h3>
+    <p>🎂 Cake cutting, joyful music & entertainment</p>
+  </div>
+
+  <!-- Bible Verse -->
+  <div class="verse-box fade-item fade-item-9">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto 5px; display: block;">
+      <path d="M4 6H20V18H4V6Z M8 4V6 M16 4V6 M4 10H20" stroke="#c28854" stroke-width="1.2" fill="none"/>
+      <path d="M12 13L14 15L19 10" stroke="#b87a48" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="verse-text">“He hath made everything beautiful in His time.”</div>
+    <div class="verse-ref">— Ecclesiastes 3:11 (KJV)</div>
+  </div>
+
+  <!-- Countdown timer -->
+  <div class="countdown fade-item fade-item-10">
+    <h3>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2Zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8Zm.5-13H11v6l5.2 3.1.8-1.2-4.5-2.7V7Z" fill="#a46d48"/>
+      </svg>
+      Countdown to the Luncheon
+    </h3>
+    <div id="timer"></div>
+  </div>
+
+  <!-- Dress Code with Enhanced Hover Effects -->
+  <div class="dress-code fade-item fade-item-11">
+    <h3>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2ZM10 4h4v2h-4V4Zm10 16H4V8h16v12Z" fill="#a5724a"/>
+      </svg>
+      Dress Code
+    </h3>
+    <p class="dress-note">🌸 Pastel Elegance · Soft hues · Floral & Airy 🌸</p>
+    <div class="scroll-gallery">
+      <div class="gallery-item">
+        <img src="C:\Users\TN(user)\Documents\LALA\images\outfit 1.jpeg" alt="Pastel inspiration 1" onerror="this.src='https://placehold.co/400x600/f9e2d1/d99873?text=Outfit+1'">
+        <div class="image-caption">Inspo 1</div>
+      </div>
+      <div class="gallery-item">
+        <img src="C:\Users\TN(user)\Documents\LALA\images\outfit 2.jpeg" alt="Pastel inspiration 2" onerror="this.src='https://placehold.co/400x600/e6d3c0/c08a60?text=Outfit+2'">
+        <div class="image-caption">Inspo 2</div>
+      </div>
+      <div class="gallery-item">
+        <img src="C:\Users\TN(user)\Documents\LALA\images\outfit 3.jpeg" alt="Pastel inspiration 3" onerror="this.src='https://placehold.co/400x600/f8ebdb/c99b78?text=Outfit+3'">
+        <div class="image-caption">Inspo 3</div>
+      </div>
+      <div class="gallery-item">
+        <img src="C:\Users\TN(user)\Documents\LALA\images\outfit 4.jpeg" alt="Pastel inspiration 4" onerror="this.src='https://placehold.co/400x600/fcecd8/c6875a?text=Outfit+4'">
+        <div class="image-caption">Inspo 4</div>
+      </div>
+      <div class="gallery-item">
+        <img src="C:\Users\TN(user)\Documents\LALA\images\outfit 5.jpeg" alt="Pastel inspiration 5" onerror="this.src='https://placehold.co/400x600/ffe6e0/c1865b?text=Outfit+5'">
+        <div class="image-caption">Inspo 5</div>
+      </div>
+    </div>
+    <p style="font-size: 0.7rem; text-align:center; margin-top: 10px; color:#a48060;">← Swipe or scroll →  Tap images for closer look</p>
+  </div>
+
+  <!-- Music Button -->
+  <div class="music-control fade-item fade-item-12">
+    <button class="music-btn" onclick="toggleMusic()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+      </svg>
+      Play Celebration Melody
+    </button>
+  </div>
+  <div class="pattern-divider"></div>
+  <p class="attribution">🇿🇼 Honoring heritage & new beginnings | Lyndon 🤍 Precious</p>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="C:\Users\TN(user)\Documents\LALA\lobola_music.mp3\LALA'S Trimmed.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+// Countdown Timer for May 10, 2026 at 14:00
+const eventDate = new Date("May 10, 2026 14:00:00").getTime();
+
+const timerElement = document.getElementById("timer");
+let timerInterval = setInterval(() => {
+  const now = new Date().getTime();
+  const distance = eventDate - now;
+
+  if (distance < 0) {
+    clearInterval(timerInterval);
+    timerElement.innerHTML = "✨ The Luncheon has begun! ✨";
+    timerElement.style.fontSize = "1.2rem";
+    return;
+  }
+  
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  
+  timerElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}, 1000);
+
+// Music Toggle
+const music = document.getElementById("bgMusic");
+const btn = document.querySelector(".music-btn");
+if (music) {
+  music.volume = 0.4;
+  music.loop = true;
+}
+
+function toggleMusic() {
+  if (!music) return;
+  if (music.paused) {
+    music.play().then(() => {
+      btn.innerHTML = "⏸ Pause Melody";
+      btn.style.background = "#9e6e4b";
+    }).catch(() => {
+      btn.innerHTML = "🎵 Click to Play";
+      setTimeout(() => { if(music.paused) btn.innerHTML = "🎵 Play Celebration Melody"; }, 1200);
+    });
+  } else {
+    music.pause();
+    btn.innerHTML = "🎵 Play Celebration Melody";
+    btn.style.background = "#b88863";
+  }
+}
+
+// Smooth gallery wheel scrolling
+const galleryScroll = document.querySelector('.scroll-gallery');
+if(galleryScroll) {
+  galleryScroll.addEventListener('wheel', (e) => {
+    if(e.deltaY !== 0) {
+      e.preventDefault();
+      galleryScroll.scrollLeft += e.deltaY;
+    }
+  });
+}
+
+// Optional: Click on images to view larger (simple lightbox feel)
+const galleryImages = document.querySelectorAll('.gallery-item img');
+galleryImages.forEach(img => {
+  img.addEventListener('click', () => {
+    window.open(img.src, '_blank');
+  });
+});
+</script>
+</body>
+</html>
